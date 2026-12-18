@@ -1,6 +1,6 @@
 const express = require('express');
 const multer = require('multer');
-
+const cors= require('cors')
 const uploadFile = require('./services/storage.service');
 const processImage = require('./services/imageprocessing.service');
 const postModel = require('./model/post.model');
@@ -10,7 +10,7 @@ const postModel = require('./model/post.model');
 const app = express();
 
 app.use(express.json());
-
+app.use(cors())
 const upload = multer({
     storage: multer.memoryStorage(),
     limits: {
