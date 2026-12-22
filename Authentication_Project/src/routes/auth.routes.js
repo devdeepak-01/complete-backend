@@ -50,6 +50,34 @@ router.post('/login',async(req,res)=>{
 })
 
 
+// auth/user
+router.get('/user',async(req,res)=>{
+    const {token}=req.body
+    //checking if token is coming in the req.body or not
+    //although its not a good method to do so
+    if(!token) return res.status(401).json({
+        message:'Unauthorized'
+    })
+   try{
+
+     const decoded=jwt.verify(token,process.env.JWT_SECRET)
+
+        const user= await userModel.findOne({
+            _id:decoded.id
+        }).select('-password -__v')
+
+        res.status(200).json({
+            message:'user data fetched successfully',
+            user
+
+        })
+
+   }catch{
+    res.status(401).json({
+        message:'Unauthorized Access - Invalid token'
+    })
+   }
+})
 
 
 // router.get('/',async(req,res)=>{
