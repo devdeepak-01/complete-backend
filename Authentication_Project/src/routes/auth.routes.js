@@ -1,7 +1,8 @@
 const express= require('express');
 const userModel = require('../model/user.model');
 const router= express.Router()
-
+const jwt=require('jsonwebtoken')
+require('dotenv').config()
 
 //!POST METHOD-> for the register
 router.post('/register',async(req,res)=>{
@@ -10,10 +11,14 @@ router.post('/register',async(req,res)=>{
         username,
         password
     })
+    const token=jwt.sign({
+        id:user._id
+    },process.env.JWT_SECRET)
 
     res.status(201).json({
         message:'User Created Successfully',
-        user
+        user,
+        token
     })
 
 })
@@ -43,6 +48,7 @@ router.post('/login',async(req,res)=>{
     })
 
 })
+
 
 
 
