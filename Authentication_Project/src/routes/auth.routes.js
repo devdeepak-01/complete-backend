@@ -14,6 +14,7 @@ router.post('/register',async(req,res)=>{
     const token=jwt.sign({
         id:user._id
     },process.env.JWT_SECRET)
+    res.cookie('token',token)
 
     res.status(201).json({
         message:'User Created Successfully',
@@ -52,9 +53,8 @@ router.post('/login',async(req,res)=>{
 
 // auth/user
 router.get('/user',async(req,res)=>{
-    const {token}=req.body
-    //checking if token is coming in the req.body or not
-    //although its not a good method to do so
+    const {token}=req.cookies
+    
     if(!token) return res.status(401).json({
         message:'Unauthorized'
     })
